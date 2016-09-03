@@ -11,6 +11,14 @@ After studying the offical [Lua script](https://github.com/SmartArduino/DoitCar/
 
 The robot uses a L293D motor driver that can be
 
+We want to control the robot using Punyforth commands like this:
+
+```forth
+forward direction medium speed
+```
+
+## Pin configuration
+
 The default pin setup looks as the following:
 
 ```forth
@@ -79,4 +87,25 @@ The following word sets the given speed, but handles the maximum (65535) and min
         pwm-duty                              \ in general case just set the duty cycle
         pwm-start   
     endcase ;
+```
+
+Finally, we define a *brake* word that can set the speed to zero.
+
+```forth
+: brake ( -- ) 0 speed ;
+```
+
+Now we can use this nicely readable syntax to control the robot. This example below, moves the robot forward (at fast speed) for 3 seconds.
+
+```forth
+forward direction fast speed \ makes the robot move forward at fast speed
+3000 ms                      \ delays for 3 seconds
+brake                        \ stop the robot
+```
+
+```
+left direction very-slow speed
+2000 ms
+back direction full speed
+5000 ms
 ```
