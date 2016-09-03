@@ -141,9 +141,6 @@ PORT wifi-ip netcon-udp-server constant: server-socket     \ this is the server 
             [ char: R ] literal of 
                 right direction current-speed @ speed
             endof
-            [ char: S ] literal of 
-                brake
-            endof
             [ char: I ] literal of                          \ this will increase the speed by 1000
                current-speed @ 1000 + full min
                current-speed !
@@ -151,13 +148,10 @@ PORT wifi-ip netcon-udp-server constant: server-socket     \ this is the server 
             [ char: D ] literal of 
                 current-speed @ 1000 - 0 max
                 current-speed !
-            endof            
-            [ char: E ] literal of
-                engine-start
-            endof
-            [ char: H ] literal of
-                engine-stop
-            endof            
+            endof       
+            [ char: S ] literal of brake endof
+            [ char: E ] literal of engine-start endof
+            [ char: H ] literal of engine-stop  endof            
         endcase
     repeat 
     deactivate ;
