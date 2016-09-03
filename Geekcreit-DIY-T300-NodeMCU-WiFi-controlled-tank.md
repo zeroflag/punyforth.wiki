@@ -25,7 +25,7 @@ The default pin setup looks as the following:
 2 constant: PIN_MOTOR_2 \ D4 leg
 ```
 
-We have 2 pins for controlling the 2 DC motors, and 2 other pins for controlling the speed. For example writing GPIO_HIGH to both of the motor pins makes the tank move forward to a certain speed. The speed can be adjusted by PWM signals sent to the speed controlled pins.
+We have 2 pins for controlling the 2 DC motors, and 2 other pins for controlling the speed. For example writing GPIO_HIGH to both of the motor pins makes the tank move forward to a certain speed. The speed can be adjusted by PWM signals sent to the speed control pins.
 
 ## Controlling direction
 
