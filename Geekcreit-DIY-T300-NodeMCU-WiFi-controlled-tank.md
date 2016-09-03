@@ -19,10 +19,10 @@ The robot uses a L293D motor driver that can be controlled by 4 GPIO pins.
 The default pin setup looks as the following:
 
 ```forth
-5 constant: PIN_SPEED_1 \ D1
-4 constant: PIN_SPEED_2 \ D2
-0 constant: PIN_MOTOR_1 \ D3
-2 constant: PIN_MOTOR_2 \ D4
+5 constant: PIN_SPEED_1 \ D1 leg
+4 constant: PIN_SPEED_2 \ D2 leg
+0 constant: PIN_MOTOR_1 \ D3 leg
+2 constant: PIN_MOTOR_2 \ D4 leg
 ```
 
 We have 2 pins for controlling the 2 DC motors, and 2 other pins for controlling the speed. For example writing GPIO_HIGH to both of the motor pins makes the tank move forward to a certain speed. The speed can be adjusted by PWM signals sent to the speed controlled pins.
