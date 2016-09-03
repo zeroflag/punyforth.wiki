@@ -114,6 +114,7 @@ left direction very-slow speed
 2000 ms
 back direction full speed
 5000 ms
+brake
 ```
 
 # Using a gamepad
