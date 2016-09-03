@@ -11,10 +11,9 @@ The built-in firmware uses a program written in Lua to receive UDP commands from
 We're going to write some code in [Punyforth](https://github.com/zeroflag/punyforth/) that will allow us to control the robot interactively through a REPL, or using a standard USB gamepad.
 
 
-
 # Control
 
-After studying the offical [Lua script](https://github.com/SmartArduino/DoitCar/blob/master/sta/DoitCarControlSTA.lua), I managed to recreate the control program in Punyforth.
+After studying the offical [Lua script](https://github.com/SmartArduino/DoitCar/blob/master/sta/DoitCarControlSTA.lua), I deleted the built-in firmware and recreated the control program in Punyforth.
 
 The robot uses a L293D motor driver that can be controlled by 4 GPIO pins.
 
