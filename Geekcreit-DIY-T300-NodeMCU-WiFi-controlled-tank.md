@@ -232,6 +232,8 @@ class Gamepad:
         return self.joystick.get_button(self.button_config[name]) == 1
 ```
 
+You can see it in action:
+
 [![TankVideo](https://img.youtube.com/vi/nXKI5NwxfjQ/0.jpg)](https://www.youtube.com/watch?v=nXKI5NwxfjQ)
 
 Full code is available [here](https://github.com/zeroflag/punyforth/tree/master/arch/esp8266/forth/examples)
