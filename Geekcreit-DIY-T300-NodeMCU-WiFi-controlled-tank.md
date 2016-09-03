@@ -109,3 +109,7 @@ left direction very-slow speed
 back direction full speed
 5000 ms
 ```
+
+# Using a gamepad
+
+Controlling the robot interactively through the REPL (TCP, or serial) is fun, but being able to do the same using a gamepad sound even better.
