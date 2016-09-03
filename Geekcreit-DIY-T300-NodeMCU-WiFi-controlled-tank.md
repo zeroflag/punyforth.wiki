@@ -121,7 +121,7 @@ brake
 
 Controlling the robot interactively through the REPL (TCP, or serial) is fun, but being able to do the same using a gamepad sounds even better.
 
-We're going to write a simple UDP server in Punyforth that will receive commands from a PC with a gamepad attached. With some Python script we'll translates the gamepad actions to UDP packets then forward to them the Punyforth server running on the esp8266.
+We're going to write a simple UDP server in Punyforth that will receive commands from a PC with a gamepad attached. With some Python script we'll translates the gamepad actions to UDP packets then forward them to the Punyforth server running on the esp8266.
 
 ## UDP server on the esp
 
