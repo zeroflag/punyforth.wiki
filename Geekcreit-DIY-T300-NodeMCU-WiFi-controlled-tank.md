@@ -116,6 +116,8 @@ Controlling the robot interactively through the REPL (TCP, or serial) is fun, bu
 
 We're going to write a simple UDP server in Punyforth that will receive commands from a PC with a gamepad attached. With some Python script we'll translates the gamepad actions to UDP packets than forward to the Punyforth server running on the esp8266.
 
+## UDP server on the esp
+
 ```forth
 8000 constant: PORT                                        \ UDP server port
 PORT wifi-ip netcon-udp-server constant: server-socket     \ this is the server socket that listens to the given UDP port
@@ -164,3 +166,65 @@ PORT wifi-ip netcon-udp-server constant: server-socket     \ this is the server 
 
 tank-server-start    
 ```forth
+
+## Python client that handles the gamepad
+
+The only thing is missing is the Python code handles the gamepad actions
+
+
+```python
+class Tank:
+    directions = {        
+        (0, -1) : b'F',
+        (0, 1)  : b'B',
+        (-1, 0) : b'L',
+        (1, 0)  : b'R',
+        (0, 0)  : b'S'
+    }    
+    def __init__(self, address):
+        self.address = address
+        self.socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self.engine_started = False
+        
+    def move(self, direction):
+        if direction in Tank.directions:
+            self._command(Tank.directions[direction])
+
+    def speedup(self): self._command(b'I')
+    def slowdown(self): self._command(b'D')
+            
+    def toggle_engine(self):
+        self._command(b'H' if self.engine_started else b'E')
+        self.engine_started = not self.engine_started
+        
+    def _command(self, cmd):
+        print('Sending command %s to: %s' % (cmd, self.address))
+        self.socket.sendto(cmd, self.address)
+```
+
+```python
+class Gamepad:
+    def __init__(self, joystick, horizontal_axis, vertical_axis, button_config):
+        pygame.init()
+        pygame.joystick.init()        
+        self.joystick = pygame.joystick.Joystick(joystick)
+        self.button_config = button_config
+        self.horizontal_axis, self.vertical_axis = horizontal_axis, vertical_axis        
+        self.joystick.init()
+        print("Joystick %s initialized" % self.joystick.get_name())
+        
+    def control(self, robot):        
+        while True:
+            for event in pygame.event.get():
+                direction = [self.joystick.get_axis(self.horizontal_axis), self.joystick.get_axis(self.vertical_axis)]
+                robot.move(tuple(map(round, direction)))
+                if self._button_down('engine'):
+                    robot.toggle_engine()
+            if self._button_down('speed+'):
+                robot.speedup()
+            elif self._button_down('speed-'):
+                robot.slowdown()
+
+    def _button_down(self, name):
+        return self.joystick.get_button(self.button_config[name]) == 1
+```
