@@ -160,20 +160,13 @@ PORT wifi-ip netcon-udp-server constant: server-socket     \ this is the server 
         endcase
     repeat 
     deactivate ;
-    
-0 task: tank-task                                           \ allocate a task for the command-loop
-
-: tank-server-start ( -- )
-    multi                                                   \ switch to multi tasking mode
-    tank-task command-loop ;                                \ start the command loop on a separate thread
-
-tank-server-start    
 ```
+
+The above code fires up a UDP server than reads 1 byte commands in a loop. Then based on the received command it controls the robot.
 
 ## Python client that handles the gamepad
 
-The only thing is missing is the Python code handles the gamepad actions
-
+The only thing is missing is the Python code handles the gamepad actions. This code is a simple UDP client that sends commands to the given address.
 
 ```python
 class Tank:
@@ -205,6 +198,8 @@ class Tank:
         self.socket.sendto(cmd, self.address)
 ```
 
+This code uses [pygame](www.pygame.org) to read gamepad inputs.
+
 ```python
 class Gamepad:
     def __init__(self, joystick, horizontal_axis, vertical_axis, button_config):
@@ -232,7 +227,7 @@ class Gamepad:
         return self.joystick.get_button(self.button_config[name]) == 1
 ```
 
-You can see it in action:
+You can see the final result in action here.
 
 [![TankVideo](https://img.youtube.com/vi/nXKI5NwxfjQ/0.jpg)](https://www.youtube.com/watch?v=nXKI5NwxfjQ)
 
