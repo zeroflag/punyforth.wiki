@@ -166,7 +166,7 @@ PORT wifi-ip netcon-udp-server constant: server-socket     \ this is the server 
     deactivate ;
 ```
 
-The above code fires up a UDP server than reads 1 byte commands in a loop. Then based on the received command it controls the robot.
+The above code fires up a UDP server then reads 1 byte commands in a loop. Then based on the command it controls the robot.
 
 ## Python client that handles the gamepad
 
