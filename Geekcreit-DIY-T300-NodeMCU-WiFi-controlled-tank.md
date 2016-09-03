@@ -1,6 +1,6 @@
 # Introduction
 
-<img src="http://img.banggood.com/images/oaupload/banggood/images/DD/76/a6f30421-16dc-4f08-b8ad-df0f2746132d.jpg" width="220" height="220" align="left">
+<img src="http://img.banggood.com/images/oaupload/banggood/images/DD/76/a6f30421-16dc-4f08-b8ad-df0f2746132d.jpg" width="220" height="220" align="right">
 
 This is a tutorial about controlling an esp8266 based caterpillar with a gamepad. The tank has an aluminum alloy chassis, 2 DC motors, L293D motor driver, and a doit NodeMCU development kit. 
 
