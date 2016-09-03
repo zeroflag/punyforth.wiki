@@ -2,7 +2,7 @@
 
 This is a tutorial about controlling an esp8266 based caterpillar with a gamepad. The tank has an aluminum alloy chassis, 2 DC motors, L293D motor driver, and a doit NodeMCU development kit. 
 
-I bought mine at [banggood](http://www.banggood.com/Geekcreit-DIY-T300-NodeMCU-Aluminum-Alloy-Metal-Wall-E-Tank-Track-Caterpillar-Chassis-Smart-Robot-Kit-p-1005731.html)
+I bought mine at [banggood](http://www.banggood.com/Geekcreit-DIY-T300-NodeMCU-Aluminum-Alloy-Metal-Wall-E-Tank-Track-Caterpillar-Chassis-Smart-Robot-Kit-p-1005731.html).
 
 The built-in firmware uses a program written in Lua to receive UDP commands from a smartphone than translates those messages to GPIO commands.
 
