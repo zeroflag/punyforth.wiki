@@ -35,7 +35,7 @@ We want to control the robot using Punyforth commands like this:
 forward direction medium speed
 ```
 
-Let's create a Forth word for each of the directions.
+Let's create a word for each of the directions.
 
 ```forth
 : forward ( -- ) GPIO_LOW  GPIO_LOW  ;
