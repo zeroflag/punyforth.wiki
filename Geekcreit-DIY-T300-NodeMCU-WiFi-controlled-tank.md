@@ -63,7 +63,7 @@ forward direction \ makes the tank move forward with a certain speed
 
 ## Controlling speed
 
-Punyforth uses a software emulated [PWM](https://github.com/SuperHouse/esp-open-rtos/tree/master/extras/pwm) that is implemented in [esp-open-rtos](https://github.com/SuperHouse/esp-open-rtos/). The maximum value of a PWM duty cycle is 65535. This represents full speed. Unfortunately the esp-open-rtos implementation doesn't handle the maximum and minimum values correctly, so we're going to treat those values as a special case.
+Punyforth uses a software emulated [PWM](https://github.com/SuperHouse/esp-open-rtos/tree/master/extras/pwm) that is implemented in [esp-open-rtos](https://github.com/SuperHouse/esp-open-rtos/). The maximum value of a PWM duty cycle is 65535. This represents full speed. Unfortunately the esp-open-rtos implementation doesn't handle the maximum and minimum values correctly, so we're going to treat those values as special cases.
 
 Let's create some predefined speed constants
 
