@@ -38,10 +38,10 @@ forward direction medium speed
 Let's create a word for each of the directions.
 
 ```forth
-: forward ( -- ) GPIO_LOW  GPIO_LOW  ;
-: back    ( -- ) GPIO_HIGH GPIO_HIGH ;
-: left    ( -- ) GPIO_LOW  GPIO_HIGH ;
-: right   ( -- ) GPIO_HIGH GPIO_LOW  ;
+: forward ( -- v1 v2 ) GPIO_LOW  GPIO_LOW  ;
+: back    ( -- v1 v2 ) GPIO_HIGH GPIO_HIGH ;
+: left    ( -- v1 v2 ) GPIO_LOW  GPIO_HIGH ;
+: right   ( -- v1 v2 ) GPIO_HIGH GPIO_LOW  ;
 ```
 
 As you can see, GPIO_HIGH, GPIO_LOW represents a right turn, because it makes motor1 spin backward and motor2 spin forward.
