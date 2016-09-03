@@ -6,7 +6,7 @@ I bought mine at [banggood](http://www.banggood.com/Geekcreit-DIY-T300-NodeMCU-A
 
 The built-in firmware uses a program written in Lua to receive UDP commands from a smartphone than translates those messages to GPIO commands.
 
-We're going to some code in [Punyforth](https://github.com/zeroflag/punyforth/) that will allow us to control the robot interactively through a REPL, or using a standard USB gamepad.
+We're going to write some code in [Punyforth](https://github.com/zeroflag/punyforth/) that will allow us to control the robot interactively through a REPL, or using a standard USB gamepad.
 
 # Control
 
