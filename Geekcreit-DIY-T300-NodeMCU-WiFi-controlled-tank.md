@@ -231,6 +231,11 @@ class Gamepad:
         return self.joystick.get_button(self.button_config[name]) == 1
 ```
 
+```python
+gamepad = Gamepad(joystick=0, horizontal_axis=0, vertical_axis=1, button_config={'engine': 0, 'speed+': 5, 'speed-': 7})
+gamepad.control(Tank(('192.168.0.22', 8000)))
+```
+
 You can see the final result in action here.
 
 [![TankVideo](https://img.youtube.com/vi/nXKI5NwxfjQ/0.jpg)](https://www.youtube.com/watch?v=nXKI5NwxfjQ)
