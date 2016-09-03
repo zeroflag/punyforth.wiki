@@ -92,7 +92,7 @@ The following word sets the given speed, but handles the maximum (65535) and min
     endcase ;
 ```
 
-Finally, we define a *brake* word that can set the speed to zero.
+Finally, we define a *brake* word that makes the robot stop by setting speed to zero.
 
 ```forth
 : brake ( -- ) 0 speed ;
