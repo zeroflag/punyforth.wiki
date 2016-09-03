@@ -112,4 +112,60 @@ back direction full speed
 
 # Using a gamepad
 
-Controlling the robot interactively through the REPL (TCP, or serial) is fun, but being able to do the same using a gamepad sound even better.
+Controlling the robot interactively through the REPL (TCP, or serial) is fun, but being able to do the same using a gamepad sounds even better.
+
+We're going to write a simple UDP server in Punyforth that will receive commands from a PC with a gamepad attached. With some Python script we'll translates the gamepad actions to UDP packets than forward to the Punyforth server running on the esp8266.
+
+```forth
+8000 constant: PORT                                        \ UDP server port
+PORT wifi-ip netcon-udp-server constant: server-socket     \ this is the server socket that listens to the given UDP port
+1 buffer: command                                          \ 1 byte buffer, because we're going to use 1 byte commands
+
+: command-loop ( task -- )                                 \ the command loop task that receives commands from the socket
+    activate    
+    begin
+        server-socket 1 command netcon-read                \ let's read 1 byte into the command buffer
+        -1 <>
+    while
+        command c@                                         \ check the received byte
+        case
+            [ char: F ] literal of                         \ in case character F we move the tank forward at current-speed
+                forward direction current-speed @ speed
+            endof
+            [ char: B ] literal of
+                back direction current-speed @ speed
+            endof
+            [ char: L ] literal of 
+                left direction current-speed @ speed
+            endof
+            [ char: R ] literal of 
+                right direction current-speed @ speed
+            endof
+            [ char: S ] literal of 
+                brake
+            endof
+            [ char: I ] literal of                          \ this will increase the speed by 1000
+               current-speed @ 1000 + full min
+               current-speed !
+            endof
+            [ char: D ] literal of 
+                current-speed @ 1000 - 0 max
+                current-speed !
+            endof            
+            [ char: E ] literal of
+                engine-start
+            endof
+            [ char: H ] literal of
+                engine-stop
+            endof            
+        endcase
+    repeat 
+    deactivate ;
+    
+0 task: tank-task                                           \ allocate a task for the command-loop
+
+: tank-server-start ( -- )
+    multi                                                   \ switch to multi tasking mode
+    tank-task command-loop ;                                \ start the command loop on a separate thread
+
+tank-server-start    
