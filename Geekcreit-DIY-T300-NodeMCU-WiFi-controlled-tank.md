@@ -6,7 +6,7 @@ This is a tutorial about controlling an esp8266 based caterpillar with a gamepad
 
 I bought mine at [banggood](http://www.banggood.com/Geekcreit-DIY-T300-NodeMCU-Aluminum-Alloy-Metal-Wall-E-Tank-Track-Caterpillar-Chassis-Smart-Robot-Kit-p-1005731.html).
 
-The built-in firmware uses a program written in Lua to receive UDP commands from a smartphone than translates those messages to GPIO commands.
+The built-in firmware uses a program written in Lua to receive UDP commands from a smartphone then translates those messages to GPIO commands.
 
 We're going to write some code in [Punyforth](https://github.com/zeroflag/punyforth/) that will allow us to control the robot interactively through a REPL, or using a standard USB gamepad.
 
