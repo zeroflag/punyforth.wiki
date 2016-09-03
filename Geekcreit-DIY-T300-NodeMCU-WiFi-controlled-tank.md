@@ -22,6 +22,8 @@ The default pin setup looks as the following:
 
 We have 2 pins for controlling the 2 DC motors, and 2 other pins for controlling the speed. For example writing GPIO_HIGH to both of the motor pins makes the tank move forward to a certain speed. The speed can be adjusted by PWM signals sent to the speed controlled pins.
 
+## Controlling direction
+
 Let's create a Forth word for each of the directions.
 
 ```forth
@@ -41,3 +43,40 @@ The word *direction* sets the given direction by writing digital values to the m
     PIN_MOTOR_1 swap gpio-write ;
 ```
 
+```forth
+forward direction \ makes the tank move forward with a certain speed
+```
+
+## Controlling speed
+
+Punyforth uses a software emulated PWM that is implemented in esp-open-rtos. The maximum value of a PWM duty cycle is 65535. This represents full speed. Unfortunately the esp-open-rtos implementation doesn't handle the maximum and minimum values correctly, so we're going to treat those values as a special case.
+
+Let's predefine some speed constants
+
+```forth
+30000 constant: very-slow
+40000 constant: slow
+50000 constant: medium
+60000 constant: fast
+65535 constant: full
+```
+
+The following word sets the given speed, but handles the maximum (65535) and minimum (0) speed values as special cases, as mentioned above.
+
+```forth
+: speed ( n -- )
+    case
+        0 of
+            pwm-stop                         \ 0 is a special case, don't use PWM, just write LOW to each pins
+            PIN_SPEED_1 GPIO_LOW gpio-write
+            PIN_SPEED_2 GPIO_LOW gpio-write
+        endof
+        full of                              \ full is a special case, don't use PWM, just write HIGH to each pins
+            pwm-stop
+            PIN_SPEED_1 GPIO_HIGH gpio-write
+            PIN_SPEED_2 GPIO_HIGH gpio-write        
+        endof
+        pwm-duty                              \ in general case just set the duty cycle
+        pwm-start   
+    endcase ;
+```
