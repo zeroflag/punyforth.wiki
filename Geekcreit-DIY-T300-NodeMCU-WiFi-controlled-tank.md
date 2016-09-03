@@ -1,21 +1,18 @@
 # Introduction
 
-This is a tutorial about controlling a esp8266 based caterpillar with a gamepad. The tank has an aluminum alloy chassis, 2 DC motors, L293D motor driver, and a doit NodeMCU development kit. I bought mine at [banggood](http://www.banggood.com/Geekcreit-DIY-T300-NodeMCU-Aluminum-Alloy-Metal-Wall-E-Tank-Track-Caterpillar-Chassis-Smart-Robot-Kit-p-1005731.html)
+This is a tutorial about controlling an esp8266 based caterpillar with a gamepad. The tank has an aluminum alloy chassis, 2 DC motors, L293D motor driver, and a doit NodeMCU development kit. 
 
-The built in firmware uses a  to receive UDP commands from a smartphone than translates those messages to GPIO commands. 
-I deleted the built-in firmware and installed Punyforth on the devboard.
+I bought mine at [banggood](http://www.banggood.com/Geekcreit-DIY-T300-NodeMCU-Aluminum-Alloy-Metal-Wall-E-Tank-Track-Caterpillar-Chassis-Smart-Robot-Kit-p-1005731.html)
+
+The built-in firmware uses a program written in Lua to receive UDP commands from a smartphone than translates those messages to GPIO commands.
+
+We're going to some code in [Punyforth](https://github.com/zeroflag/punyforth/) that will allow us to control the robot interactively through a REPL, or using a standard USB gamepad.
 
 # Control
 
 After studying the offical [Lua script](https://github.com/SmartArduino/DoitCar/blob/master/sta/DoitCarControlSTA.lua), I managed to recreate the control program in Punyforth.
 
-The robot uses a L293D motor driver that can be
-
-We want to control the robot using Punyforth commands like this:
-
-```forth
-forward direction medium speed
-```
+The robot uses a L293D motor driver that can be controlled by 4 GPIO pins.
 
 ## Pin configuration
 
@@ -31,6 +28,12 @@ The default pin setup looks as the following:
 We have 2 pins for controlling the 2 DC motors, and 2 other pins for controlling the speed. For example writing GPIO_HIGH to both of the motor pins makes the tank move forward to a certain speed. The speed can be adjusted by PWM signals sent to the speed controlled pins.
 
 ## Controlling direction
+
+We want to control the robot using Punyforth commands like this:
+
+```forth
+forward direction medium speed
+```
 
 Let's create a Forth word for each of the directions.
 
