@@ -127,7 +127,7 @@ We're going to write a simple UDP server in Punyforth that will receive commands
 
 ```forth
 8000 constant: PORT                                        \ UDP server port
-PORT wifi-ip netcon-udp-server constant: server-socket     \ this is the server socket that listens to the given UDP port
+PORT wifi-ip netcon-udp-server constant: server-socket     \ this is the server socket that listens on the given UDP port
 1 buffer: command                                          \ 1 byte buffer, because we're going to use 1 byte commands
 
 : command-loop ( task -- )                                 \ the command loop task that receives commands from the socket
