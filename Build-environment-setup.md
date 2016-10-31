@@ -6,7 +6,7 @@ $ cd ~/esp
 $ git clone https://github.com/pfalcon/esp-open-sdk.git
 ```
 
-Install the necessary libraries to build the sdk.
+Install the necessary libraries before building the sdk.
 
 ```bash
 $ sudo sudo apt-get install make unrar-free autoconf automake libtool gcc g++ gperf \
@@ -14,22 +14,29 @@ $ sudo sudo apt-get install make unrar-free autoconf automake libtool gcc g++ gp
     sed git unzip bash help2man wget bzip2
 $ sudo apt-get install libtool-bin
 $ cd esp-open-sdk
+```
+
+Make the SDK and add the toolchain bin directory to the path.
+
+```bash
 $ make toolchain esptool libhal STANDALONE=n
 $ export PATH=$PATH:/esp/esp-open-sdk/xtensa-lx106-elf/bin
 ```
 
-Now you can build [esp-open-rtos](https://github.com/SuperHouse/esp-open-rtos)
+Clone [esp-open-rtos](https://github.com/SuperHouse/esp-open-rtos) then copy punyforth to its example directory.
 
 ```bash
 $ cd ..
 $ git clone --recursive https://github.com/Superhouse/esp-open-rtos.git
 $ cd esp-open-rtos/examples
-```
-
-Now you can build punyforth
-
-```bash
 $ git clone https://github.com/zeroflag/punyforth.git
 $ cd punyforth/arch/esp8266/rtos/user
+```
+
+Npw you're ready to build punyforth.
+
+```bash
 $ make
 ```
+
+The punyforth.bin should be under the ./firmware directory after a successful build.
