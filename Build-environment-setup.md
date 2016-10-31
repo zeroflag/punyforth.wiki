@@ -1,5 +1,4 @@
-https://github.com/SuperHouse/esp-open-rtos
-https://github.com/pfalcon/esp-open-sdk/
+To build punyforth you'll need to build the [esp-open-sdk](https://github.com/SuperHouse/esp-open-rtos) first.
 
 ```bash
 $ mkdir ~/esp
@@ -17,11 +16,15 @@ $ make toolchain esptool libhal STANDALONE=n
 $ export PATH=$PATH:/esp/esp-open-sdk/xtensa-lx106-elf/bin
 ```
 
+Now you can build [esp-open-rtos](https://github.com/pfalcon/esp-open-sdk/)
+
 ```bash
 $ cd ..
 $ git clone --recursive https://github.com/Superhouse/esp-open-rtos.git
 $ cd esp-open-rtos/examples
 ```
+
+Now you can build punyforth
 
 ```bash
 $ git clone https://github.com/zeroflag/punyforth.git
