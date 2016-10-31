@@ -33,7 +33,7 @@ $ git clone https://github.com/zeroflag/punyforth.git
 $ cd punyforth/arch/esp8266/rtos/user
 ```
 
-Npw you're ready to build punyforth.
+Now you're ready to build punyforth.
 
 ```bash
 $ make
