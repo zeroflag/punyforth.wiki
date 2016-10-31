@@ -1,10 +1,12 @@
-To build punyforth you'll need to build the [esp-open-sdk](https://github.com/SuperHouse/esp-open-rtos) first.
+To build punyforth you'll need to build the [esp-open-sdk](https://github.com/pfalcon/esp-open-sdk/) first.
 
 ```bash
 $ mkdir ~/esp
 $ cd ~/esp
 $ git clone https://github.com/pfalcon/esp-open-sdk.git
 ```
+
+Install the necessary libraries to build the sdk.
 
 ```bash
 $ sudo sudo apt-get install make unrar-free autoconf automake libtool gcc g++ gperf \
@@ -16,7 +18,7 @@ $ make toolchain esptool libhal STANDALONE=n
 $ export PATH=$PATH:/esp/esp-open-sdk/xtensa-lx106-elf/bin
 ```
 
-Now you can build [esp-open-rtos](https://github.com/pfalcon/esp-open-sdk/)
+Now you can build [esp-open-rtos](https://github.com/SuperHouse/esp-open-rtos)
 
 ```bash
 $ cd ..
