@@ -13,12 +13,12 @@ $ sudo sudo apt-get install make unrar-free autoconf automake libtool gcc g++ gp
     flex bison texinfo gawk ncurses-dev libexpat-dev python-dev python python-serial \
     sed git unzip bash help2man wget bzip2
 $ sudo apt-get install libtool-bin
-$ cd esp-open-sdk
 ```
 
 Make the SDK and add the toolchain bin directory to the path.
 
 ```bash
+$ cd esp-open-sdk
 $ make toolchain esptool libhal STANDALONE=n
 $ export PATH=$PATH:/esp/esp-open-sdk/xtensa-lx106-elf/bin
 ```
