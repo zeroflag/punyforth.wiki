@@ -4,6 +4,7 @@ To build punyforth you'll need to build the [esp-open-sdk](https://github.com/pf
 $ mkdir ~/esp
 $ cd ~/esp
 $ git clone https://github.com/pfalcon/esp-open-sdk.git
+$ cd esp-open-sdk
 ```
 
 Install the necessary libraries before building the sdk.
@@ -18,7 +19,6 @@ $ sudo apt-get install libtool-bin
 Make the SDK and add the toolchain bin directory to the path.
 
 ```bash
-$ cd esp-open-sdk
 $ make toolchain esptool libhal STANDALONE=n
 $ export PATH=$PATH:/esp/esp-open-sdk/xtensa-lx106-elf/bin
 ```
