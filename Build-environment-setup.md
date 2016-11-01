@@ -20,7 +20,7 @@ Make the SDK and add the toolchain bin directory to the path.
 
 ```bash
 $ make toolchain esptool libhal STANDALONE=n
-$ export PATH=$PATH:/esp/esp-open-sdk/xtensa-lx106-elf/bin
+$ export PATH=$PATH:~/esp/esp-open-sdk/xtensa-lx106-elf/bin
 ```
 
 Clone [esp-open-rtos](https://github.com/SuperHouse/esp-open-rtos) then copy punyforth to its example directory.
