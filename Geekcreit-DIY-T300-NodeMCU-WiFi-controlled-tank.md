@@ -297,12 +297,10 @@ The logic in the auto pilot is very simple. We turn the robot until no obstacle 
 
 ```forth
 : turn ( -- ) 
-    right direction medium speed
-    50 ms ;
+    right direction medium speed 50 ms ;
     
 : go ( -- ) 
-    forward direction medium speed
-    50 ms ;
+    forward direction medium speed 50 ms ;
 ```
 
 This is far from being the most intelligent or reliable way to avoid obstacles. This is because the distance sensor can't reliably detect an object which is not perpendicular to the sensor. A future improvement might be to either use multiple sensors in an angle or put one sensor on top of a rotating platform.
