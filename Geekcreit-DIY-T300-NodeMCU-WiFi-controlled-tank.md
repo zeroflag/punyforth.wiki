@@ -265,6 +265,7 @@ We need to decide the maximum distance we're interested in. In this example this
 
 The ping word throws an exception if the distance is longer than the specified maximum. Our obstacle detector is only interested in if the distance is shorter than a specific value, so we can convert this exception to the maximum distance.
 
+```forth
 : distance ( -- cm | MAX_CM )
     { PIN_ECHO MAX_CM cm>timeout PIN_TRIGGER ping pulse>cm }
     catch dup ENOPULSE = if
