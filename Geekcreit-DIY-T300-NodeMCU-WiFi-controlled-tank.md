@@ -305,7 +305,7 @@ The logic in the auto pilot is very simple. We turn the robot until no obstacle 
     50 ms ;
 ```
 
-This is far from being the most intelligent or reliable way to avoid obstacles. This is because the distance sensor can't reliably detect an object which is not perpendicular to the sensor. A future improvement might be to either use multiple sensors in an angle or put one sensor to a rotating platform.
+This is far from being the most intelligent or reliable way to avoid obstacles. This is because the distance sensor can't reliably detect an object which is not perpendicular to the sensor. A future improvement might be to either use multiple sensors in an angle or put one sensor on top of a rotating platform.
 
 But considering how simple this was, the result is not that bad.
 
