@@ -297,11 +297,11 @@ The logic in the auto pilot is very simple. We turn the robot until no obstacle 
 
 ```forth
 : turn ( -- ) 
-    right direction current-speed @ speed
+    right direction medium speed
     50 ms ;
     
 : go ( -- ) 
-    forward direction current-speed @ speed
+    forward direction medium speed
     50 ms ;
 ```
 
