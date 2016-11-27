@@ -259,7 +259,7 @@ We're going to use the [ping](https://github.com/zeroflag/punyforth/tree/master/
 
 \ measure distance (maximum 100 cm)
 PIN_ECHO 100 cm>timeout PIN_TRIGGER ping pulse>cm
-``
+```
 
 We need to decide the maximum distance we're interested in. In this example this is 100 cm. This is because it takes time for the sound to come back to the sensor therefore we should specify the maximum amount of time we're willing to wait.
 
