@@ -249,14 +249,15 @@ Full code is available [here](https://github.com/zeroflag/punyforth/tree/master/
 
 # Avoiding obstacles
 
-Adding a simple auto pilot that makes the robot to avoid obstacles is very easy. We're going to use a cheap ultrasonic distance sensor (HC-SR04) to detect object in front of the robot. Most of these sensors are 5V devices but you can find variations that work both with 3.3V and 5V. This makes the integration very easy. Besides Gnd and Vcc, these sensors have an echo pin and a trigger pin. The trigger pin is for emitting a short ultra sonic pulse, and the echo pin is for measuring the time taken the signal to come back to the sensor (this can be used to calculate the distance). 
+Adding a simple auto pilot that makes the robot to avoid obstacles is very easy. We're going to use a cheap ultrasonic distance sensor (HC-SR04) to detect objects in front of the robot. Most of these sensors are 5V devices but you can find variations that work both with 3.3V and 5V. This makes the integration very easy. Besides Gnd and Vcc, these sensors have an echo pin and a trigger pin. The trigger pin is for emitting a short ultra sonic pulse, and the echo pin is for measuring the time taken the signal to come back to the sensor (this can be used to calculate the distance). 
 
-We're going to use the ping module to make the measurement.
+We're going to use the [ping](https://github.com/zeroflag/punyforth/tree/master/arch/esp8266/forth/ping.forth) module to make the measurement.
 
 ```forth
 13 constant: PIN_TRIGGER \ D7
 12 constant: PIN_ECHO    \ D6
 
+\ measure distance (maximum 100 cm)
 PIN_ECHO 100 cm>timeout PIN_TRIGGER ping pulse>cm
 ``
 
