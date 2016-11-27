@@ -273,11 +273,12 @@ The ping word throws an exception if the distance is longer than the specified m
     else
         throw
     then ;
+```
+
+The obstacle? word returns true if the distance is shorter than 30 cm.
 
 ```forth
-30  constant: MIN_CM
-
-: obstacle? ( -- bool ) distance MIN_CM < ;
+: obstacle? ( -- bool ) distance 30 < ;
 ```
 
 The logic in the auto pilot is very simple. We turn the robot until no obstacle is detected, then we go forward.
