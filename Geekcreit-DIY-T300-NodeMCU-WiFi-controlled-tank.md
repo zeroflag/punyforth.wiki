@@ -247,5 +247,67 @@ You can see the final result in action here.
 
 Full code is available [here](https://github.com/zeroflag/punyforth/tree/master/arch/esp8266/forth/examples)
 
+Update: Avoiding obstacles
+
+Adding a simple auto pilot that makes the robot to avoid obstacles is very easy. We're going to use a cheap ultrasonic distance sensor (HC-SR04) to detect object in front of the robot. Most of these sensors are 5V devices but you can find variations that work both with 3.3V and 5V. This makes the integration very easy. Besides Gnd and Vcc, these sensors have an echo pin and a trigger pin. The trigger pin is for emitting a short ultra sonic pulse, and the echo pin is for measuring the time taken the signal to come back to the sensor (this can be used to calculate the distance). 
+
+We're going to use the ping module to make the measurement.
+
+```forth
+13 constant: PIN_TRIGGER \ D7
+12 constant: PIN_ECHO    \ D6
+
+PIN_ECHO 100 cm>timeout PIN_TRIGGER ping pulse>cm
+``
+
+We need to decide the maximum distance we're interested in. In this example this is 100 cm. This is because it takes time for the sound to come back to the sensor therefore we should specify the maximum amount of time we're willing to wait.
+
+The ping word throws an exception if the distance is longer than the specified maximum. Our obstacle detector is only interested in if the distance is shorter than a specific value, so we can convert this exception to the maximum distance.
+
+: distance ( -- cm | MAX_CM )
+    { PIN_ECHO MAX_CM cm>timeout PIN_TRIGGER ping pulse>cm }
+    catch dup ENOPULSE = if
+        drop MAX_CM
+    else
+        throw
+    then ;
+
+```forth
+30  constant: MIN_CM
+
+: obstacle? ( -- bool ) distance MIN_CM < ;
+```
+
+The logic in the auto pilot is very simple. We turn the robot until no obstacle is detected, then we go forward.
+
+```forth
+: auto-pilot ( -- )
+    begin
+        begin
+            obstacle?
+        while
+            turn
+        repeat
+        go
+    again ;
+```    
+
+```forth
+: turn ( -- ) 
+    right direction current-speed @ speed
+    50 ms ;
+    
+: go ( -- ) 
+    forward direction current-speed @ speed
+    50 ms ;
+```
+
+This is far from being the most intelligent or reliable way to avoid obstacles. This is because the distance sensor can't reliably detect an object which is not perpendicular to the sensor. A future improvement might be to either use multiple sensors in an angle or put one sensor to a rotating platform.
+
+But considering how simple this was, the result is not that bad.
+
+[![TankVideoObstacles](https://img.youtube.com/vi/5inzZK8nmC4/0.jpg)](https://www.youtube.com/watch?v=5inzZK8nmC4)
+
+
 Attila Magyar
 2016
