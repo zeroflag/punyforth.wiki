@@ -80,7 +80,7 @@ If you plug in a device, for example a desk lamp you'll be able to turn it on an
 
 ## Controlling a humidifier with the smart socket
 
-I plugged in an ultrasonic humidifier into the sonoff socket. Here you can see how can I control it using the TCP REPL from a tablet.
+I plugged in an ultrasonic humidifier into the sonoff socket. Here you can see how can I control it using the REPL from a tablet.
 
 [![Humidifier](https://img.youtube.com/vi/LMMCP5c1umE/0.jpg)](https://www.youtube.com/watch?v=LMMCP5c1umE)
 
