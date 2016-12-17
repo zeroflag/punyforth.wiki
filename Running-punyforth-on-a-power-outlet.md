@@ -56,7 +56,7 @@ LED GPIO_OUT gpio-mode
 : alert ( -- ) 10 flash ; 
 ```
 
-Let's connect to the REPL and try out the code
+By using the REPL remotely we can try out everything interactively.
 
 <img src="https://github.com/zeroflag/punyforth/blob/master/screenshot/sonoff3.png">
 
