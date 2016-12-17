@@ -14,7 +14,6 @@ We're going to replace the factory software in this tutorial with a Forth REPL
 <img src="http://tech.scargill.net/wp-content/uploads/2016/07/pins.jpg" width="200" height="174" align="right">
 
 
-
 Let's choose the modules to install then flash Punyforth to the sonoff device.
 
 ```
@@ -29,9 +28,8 @@ str: 'password' str: 'ssid' wifi-connect
 repl-start
 ```
 
-```forth
+## Controlling the socket
 
-```
 
 The sonoff socket has a relay that can be controlled by gpio pin 12. 
 
