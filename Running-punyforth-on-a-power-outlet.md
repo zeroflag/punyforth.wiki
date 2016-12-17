@@ -9,7 +9,7 @@ We're going to replace the factory software in this tutorial with a Forth REPL
 
 ## Flashing Punyforth
 
-[Others](http://tech.scargill.net/wifi-smart-socket/) have already covered how to flash the esp8266 of the sonoff socket. Basically you have to solder a 4 pin header onto the board, connect an FTDI cabel (RX to TX and TX to RX) and use the standard esptool.py to flash a firmware.
+[Others](http://tech.scargill.net/wifi-smart-socket/) have already covered how to flash the esp8266 of the sonoff socket. Basically you have to solder a 4 pin header onto the board, connect an FTDI cabel (RX to TX and TX to RX) and use the standard esptool.py to flash a firmware (and obviously **don't** do this while the device is plugged in to AC).
 
 <img src="https://github.com/zeroflag/punyforth/blob/master/screenshot/sonoff2.jpg" width="240" height="229" align="right">
 
