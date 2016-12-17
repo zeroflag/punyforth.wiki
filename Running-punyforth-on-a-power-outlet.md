@@ -1,6 +1,6 @@
 # Forth is running on my power outlet
 
-<img src="https://cdn.itead.cc/media/catalog/product/cache/1/thumbnail/160x160/9df78eab33525d08d6e5fb8d27136e95/s/m/smart_socket_eu_version_06.jpg" align="left">
+<img src="https://cdn.itead.cc/media/catalog/product/s/m/smart_socket_eu_version_06.jpg" width="371" height="371" align="left">
 
 The [Sonoff "smart socket"](https://www.itead.cc/smart-socket-eu.html
 ) is a commercial product that uses an esp8266 chip internally. This happens to be the same chip on which [Punyforth](https://github.com/zeroflag/punyforth) is able to run. The product is advertised as a WiFi capable smart socket that can be controlled by smartphones. I haven't tried the original firmware but I suspect it uses a remote server like most other IoT devices. I don't like this concept at all. 
