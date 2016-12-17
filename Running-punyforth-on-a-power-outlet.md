@@ -13,11 +13,10 @@ We're going to replace the factory software in this tutorial with a Forth REPL
 
 <img src="https://github.com/zeroflag/punyforth/blob/master/screenshot/sonoff2.jpg" width="240" height="229" align="right">
 
-Let's choose the modules to install then flash Punyforth to the sonoff device.
+Let's choose the modules to install. We'll need gpio to control the relay and the tcp-repl to try out things interactively.
 
 ```
 modules.py --app init.forth core gpio tcp-repl
-flash com3
 ```
 
 The init.forth contains the wifi settings and the code that starts the TCP REPL automatically.
@@ -25,6 +24,13 @@ The init.forth contains the wifi settings and the code that starts the TCP REPL 
 ```forth
 str: 'password' str: 'ssid' wifi-connect
 repl-start
+```
+
+You'll need to hold the button while flashing the device.
+
+
+```forth
+flash com3
 ```
 
 ## Controlling the socket
