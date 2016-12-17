@@ -34,25 +34,26 @@ repl-start
 The sonoff socket has a relay that can be controlled by gpio pin 12. 
 
 ```forth
-12 constant: 
-RELAY RELAY GPIO_OUT gpio-mode
+12 constant: RELAY 
+RELAY GPIO_OUT gpio-mode
 
 : on  ( -- ) RELAY GPIO_HIGH gpio-write ; 
 : off ( -- ) RELAY GPIO_LOW gpio-write ; 
 ```
 
-Turning on and off the power is extremly simple. Just write GPIO_HIGH or GPIO_LOW the 12th pin. 
+Turning on and off the power is extremely simple. Just write GPIO_HIGH or GPIO_LOW the 12th pin. 
 
-The socket also has a bright green led light that can be used for general purpuse notifications.
+The socket also has a bright green led light that can be used for general purpose notifications.
 
 ```forth
 13 constant: LED 
 LED GPIO_OUT gpio-mode 
 
-: led-on  ( -- ) LED GPIO_LOW gpio-write ; 
+: led-on  ( -- ) LED GPIO_LOW  gpio-write ; 
 : led-off ( -- ) LED GPIO_HIGH gpio-write ;
 
 : flash ( n -- ) LED swap times-blink led-off ;
+
 : alert ( -- ) 10 flash ; 
 ```
 
