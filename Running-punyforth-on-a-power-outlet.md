@@ -3,7 +3,7 @@
 <img src="https://github.com/zeroflag/punyforth/blob/master/screenshot/sonoff1.jpg" width="210" height="223" align="left">
 
 The [Sonoff "smart socket"](https://www.itead.cc/smart-socket-eu.html
-) is a commercial product that uses an esp8266 chip internally. This happens to be the same chip on which [Punyforth](https://github.com/zeroflag/punyforth) is able to run. The product is advertised as a WiFi capable smart socket that can be controlled by smartphones. I haven't tried the original firmware but I suspect it uses a remote server like most other IoT devices. I don't like this concept at all. 
+) is a commercial product that uses an esp8266 chip internally. This happens to be the same chip on which [Punyforth](https://github.com/zeroflag/punyforth) is able to run. The product is advertised as a WiFi capable smart socket that can be controlled by smartphones. I haven't tried the original firmware but I suspect it uses a remote server like most other IoT devices. I don't like this concept at all (remember "the S in IoT stands for security"). 
 
 We're going to replace the factory software in this tutorial with a Forth REPL.
 
