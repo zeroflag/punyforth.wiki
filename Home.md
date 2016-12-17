@@ -7,3 +7,5 @@ Welcome to the punyforth wiki!
 # Tutorials
 
 * [Controlling an RC tank with a gamepad](Geekcreit-DIY-T300-NodeMCU-WiFi-controlled-tank)
+
+* [Running Forth on a power outlet](Running-Punyforth-on-a-power-outlet)
