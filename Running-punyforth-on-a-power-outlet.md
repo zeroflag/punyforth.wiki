@@ -84,7 +84,7 @@ I plugged in an ultrasonic humidifier into the sonoff socket. Here you can see h
 
 [![Humidifier](https://img.youtube.com/vi/LMMCP5c1umE/0.jpg)](https://www.youtube.com/watch?v=LMMCP5c1umE)
 
-The next step will be to integrate it to my [DHT22 based humidity](https://github.com/zeroflag/punyforth/blob/master/arch/esp8266/forth/examples/example-dht22-data-logger.forth) and temperature data logger to ensure a consistent air humidity level.
+The next step will be to integrate this to my [DHT22 based humidity and temperature data logger](https://github.com/zeroflag/punyforth/blob/master/arch/esp8266/forth/examples/example-dht22-data-logger.forth)  to ensure a consistent air humidity level.
 
 
 Attila Magyar
