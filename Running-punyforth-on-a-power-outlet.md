@@ -47,7 +47,7 @@ Turning on and off the power is extremely simple. Just write GPIO_HIGH or GPIO_L
 
 ```forth
 : on  ( -- ) RELAY GPIO_HIGH gpio-write ; 
-: off ( -- ) RELAY GPIO_LOW gpio-write ; 
+: off ( -- ) RELAY GPIO_LOW  gpio-write ; 
 ```
 
 The socket also has a bright green led light that can be used for general purpose notifications.
