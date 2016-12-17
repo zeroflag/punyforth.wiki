@@ -20,7 +20,7 @@ modules.py --app init.forth core gpio tcp-repl
 flash com3
 ```
 
-We're adding the following wifi settings because this is the first time we're using the device. Also we're starting the tcp-repl in the init.forth.
+The init.forth contains the wifi settings and the code that starts the TCP REPL automatically.
 
 ```forth
 str: 'password' str: 'ssid' wifi-connect
@@ -29,34 +29,43 @@ repl-start
 
 ## Controlling the socket
 
-
 The sonoff socket has a relay that can be controlled by gpio pin 12. 
 
 ```forth
 12 constant: RELAY 
 RELAY GPIO_OUT gpio-mode
-
-: on  ( -- ) RELAY GPIO_HIGH gpio-write ; 
-: off ( -- ) RELAY GPIO_LOW gpio-write ; 
 ```
 
 Turning on and off the power is extremely simple. Just write GPIO_HIGH or GPIO_LOW the 12th pin. 
+
+```forth
+: on  ( -- ) RELAY GPIO_HIGH gpio-write ; 
+: off ( -- ) RELAY GPIO_LOW gpio-write ; 
+```
 
 The socket also has a bright green led light that can be used for general purpose notifications.
 
 ```forth
 13 constant: LED
 LED GPIO_OUT gpio-mode 
+```
 
+This time writing GPIO_LOW to the 13th pin switches the lights on and GPIO_HIGH switches it off.
+
+```forth
 : led-on  ( -- ) LED GPIO_LOW  gpio-write ; 
 : led-off ( -- ) LED GPIO_HIGH gpio-write ;
+```
 
+We can define a word that flashes the light the given number of times.
+
+```forth
 : flash ( n -- ) LED swap times-blink led-off ;
 
 : alert ( -- ) 10 flash ; 
 ```
 
-By using the REPL remotely we can try out everything interactively.
+By using the REPL remotely we can try this out interactively.
 
 <img src="https://github.com/zeroflag/punyforth/blob/master/screenshot/sonoff3.png">
 
