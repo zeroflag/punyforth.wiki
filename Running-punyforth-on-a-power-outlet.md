@@ -80,4 +80,5 @@ The next step will be to integrate it to my [DHT22 based humidity](https://githu
 
 
 Attila Magyar
+
 2016
