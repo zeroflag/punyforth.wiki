@@ -1,6 +1,6 @@
 # Forth is running on my power outlet
 
-<img src="https://cdn.itead.cc/media/catalog/product/s/m/smart_socket_eu_version_06.jpg" width="200" height="200" align="left">
+<img src="screenshot/sonoff1.jpg" width="240" height="255" align="left">
 
 The [Sonoff "smart socket"](https://www.itead.cc/smart-socket-eu.html
 ) is a commercial product that uses an esp8266 chip internally. This happens to be the same chip on which [Punyforth](https://github.com/zeroflag/punyforth) is able to run. The product is advertised as a WiFi capable smart socket that can be controlled by smartphones. I haven't tried the original firmware but I suspect it uses a remote server like most other IoT devices. I don't like this concept at all. 
@@ -11,7 +11,7 @@ We're going to replace the factory software in this tutorial with a Forth REPL
 
 [Others](http://tech.scargill.net/wifi-smart-socket/) have already covered how to flash the esp8266 in the sonoff socket. Basically you have to solder a 4 pin header onto the board, connect an FTDI cabel (RX to TX and TX to RX) and use the standard esptool.py to flash a firmware.
 
-<img src="http://tech.scargill.net/wp-content/uploads/2016/07/pins.jpg" width="200" height="174" align="right">
+<img src="screenshot/sonoff2.jpg" width="240" height="229" align="right">
 
 
 Let's choose the modules to install then flash Punyforth to the sonoff device.
@@ -46,7 +46,7 @@ Turning on and off the power is extremely simple. Just write GPIO_HIGH or GPIO_L
 The socket also has a bright green led light that can be used for general purpose notifications.
 
 ```forth
-13 constant: LED 
+13 constant: LED
 LED GPIO_OUT gpio-mode 
 
 : led-on  ( -- ) LED GPIO_LOW  gpio-write ; 
@@ -56,6 +56,10 @@ LED GPIO_OUT gpio-mode
 
 : alert ( -- ) 10 flash ; 
 ```
+
+<img src="screenshot/sonoff3.png" align="right">
+
+## humidifier 
 
 I plugged in an ultrasonic humidifier into the sonoff socket. Here is how can I controll it using the tcp REPL from a tablet computer.youtubeThe next step will be to integrate it to my [DHT22 based humidity]() and temperature data logger to to ensure a consistent air humidity level.
 
