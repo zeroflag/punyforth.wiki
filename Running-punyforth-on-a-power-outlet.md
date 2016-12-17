@@ -13,7 +13,6 @@ We're going to replace the factory software in this tutorial with a Forth REPL
 
 <img src="https://github.com/zeroflag/punyforth/blob/master/screenshot/sonoff2.jpg" width="240" height="229" align="right">
 
-
 Let's choose the modules to install then flash Punyforth to the sonoff device.
 
 ```
@@ -57,7 +56,10 @@ LED GPIO_OUT gpio-mode
 : alert ( -- ) 10 flash ; 
 ```
 
+Let's connect to the REPL and try out the code
+
 <img src="https://github.com/zeroflag/punyforth/blob/master/screenshot/sonoff3.png">
+
 
 ## humidifier 
 
