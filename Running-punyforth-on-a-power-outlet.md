@@ -22,11 +22,12 @@ modules.py --app init.forth core gpio tcp-repl
 The init.forth contains the wifi settings and the code that starts the TCP REPL automatically.
 
 ```forth
-str: 'password' str: 'ssid' wifi-connect
+str: '<password>' str: '<ssid>' wifi-connect
+
 repl-start
 ```
 
-You'll need to hold the button while flashing the device.
+You'll need to hold the red button while flashing the device.
 
 
 ```forth
