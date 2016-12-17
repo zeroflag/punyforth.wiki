@@ -72,7 +72,12 @@ By using the REPL remotely we can try this out interactively.
 
 ## Controlling a humidifier with the smart socket
 
-I plugged in an ultrasonic humidifier into the sonoff socket. Here is how can I controll it using the tcp REPL from a tablet computer.youtubeThe next step will be to integrate it to my [DHT22 based humidity]() and temperature data logger to to ensure a consistent air humidity level.
-
+I plugged in an ultrasonic humidifier into the sonoff socket. Here is how can I controll it using the tcp REPL from a tablet computer.youtubeThe 
 
 [![Humidifier](https://img.youtube.com/vi/LMMCP5c1umE/0.jpg)](https://www.youtube.com/watch?v=LMMCP5c1umE)
+
+The next step will be to integrate it to my [DHT22 based humidity](https://github.com/zeroflag/punyforth/blob/master/arch/esp8266/forth/examples/example-dht22-data-logger.forth) and temperature data logger to ensure a consistent air humidity level.
+
+
+Attila Magyar
+2016
