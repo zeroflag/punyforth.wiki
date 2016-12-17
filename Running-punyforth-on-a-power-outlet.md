@@ -13,7 +13,7 @@ We're going to replace the factory software in this tutorial with a Forth REPL
 
 <img src="https://github.com/zeroflag/punyforth/blob/master/screenshot/sonoff2.jpg" width="240" height="229" align="right">
 
-Let's choose the modules to install. We'll need gpio to control the relay and the tcp-repl to try out things interactively.
+Let's choose the modules to install. We'll need *gpio* to control the relay and the *tcp-repl* to try out things interactively.
 
 ```
 modules.py --app init.forth core gpio tcp-repl
