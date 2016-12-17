@@ -58,3 +58,6 @@ LED GPIO_OUT gpio-mode
 ```
 
 I plugged in an ultrasonic humidifier into the sonoff socket. Here is how can I controll it using the tcp REPL from a tablet computer.youtubeThe next step will be to integrate it to my [DHT22 based humidity]() and temperature data logger to to ensure a consistent air humidity level.
+
+
+[![Humidifier](https://img.youtube.com/vi/LMMCP5c1umE/0.jpg)](https://www.youtube.com/watch?v=LMMCP5c1umE)
