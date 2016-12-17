@@ -72,7 +72,7 @@ By using the REPL remotely we can try this out interactively.
 
 ## Controlling a humidifier with the smart socket
 
-I plugged in an ultrasonic humidifier into the sonoff socket. Here is how can I controll it using the tcp REPL from a tablet computer.youtubeThe 
+I plugged in an ultrasonic humidifier into the sonoff socket. Here you can see how can I control it using the TCP REPL from a tablet.
 
 [![Humidifier](https://img.youtube.com/vi/LMMCP5c1umE/0.jpg)](https://www.youtube.com/watch?v=LMMCP5c1umE)
 
