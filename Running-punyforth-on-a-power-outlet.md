@@ -72,10 +72,11 @@ We can define a word that flashes the light the given number of times.
 : alert ( -- ) 10 flash ; 
 ```
 
-By using the REPL remotely we can try this out interactively.
+By using the REPL we can try this out interactively.
 
 <img src="https://github.com/zeroflag/punyforth/blob/master/screenshot/sonoff3.png">
 
+If you plug in a device, for example a desk lamp you'll be able to turn it off and on by using the *on* and *off* words.
 
 ## Controlling a humidifier with the smart socket
 
