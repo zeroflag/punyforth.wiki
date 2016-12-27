@@ -1,5 +1,7 @@
 To build punyforth you'll need to build the [esp-open-sdk](https://github.com/pfalcon/esp-open-sdk/) first.
 
+_For the most up to date build instructions check the project page._
+
 ```bash
 $ mkdir ~/esp
 $ cd ~/esp
