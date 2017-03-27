@@ -28,6 +28,8 @@ $ python modules.py --app blinker.forth core gpio
 $ flash com3
 ```
 
+This will generate a file uber.forth that contains our blinker application with all of its dependencies (gpio, core).
+
 ```bash
 Chosen modules ['core', 'gpio']. App: blinker.forth. Block format: False
 Analyzing dependencies..
@@ -36,6 +38,8 @@ uber.forth ready. Use flash <COMPORT> to install
 ```
 
 ## Flashing uber.forth and Punyforth to the esp8266
+
+After the uber.forth is generated we can flash the esp8266
 
 ```bash
 ./flash.sh com3
