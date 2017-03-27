@@ -6,7 +6,7 @@ Welcome to the punyforth wiki!
 
 # Tutorials
 
-* [Developing Punyforth applicaitons](Developing-Punyforth-applications)
+* [Developing Punyforth applications](Developing-Punyforth-applications)
 
 * [Controlling an RC tank with a gamepad](Geekcreit-DIY-T300-NodeMCU-WiFi-controlled-tank)
 
