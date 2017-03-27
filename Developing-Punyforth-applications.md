@@ -39,8 +39,10 @@ uber.forth ready. Use flash <COMPORT> to install
 
 ## Flashing uber.forth and Punyforth to the esp8266
 
-After the uber.forth is generated we can flash the esp8266
+After the uber.forth is generated we can flash the esp8266.
 
 ```bash
 ./flash.sh com3
 ```
+
+This will store the uber.forth into the flash memory of the esp. After you restarted the esp Punyforth will read code from the flash and compile it.
