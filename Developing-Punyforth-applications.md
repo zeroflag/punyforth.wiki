@@ -53,7 +53,7 @@ This will store the uber.forth into the flash memory of the esp. After you resta
 
 You should see the led blinking 10 times. If you attach a serial terminal to the esp, you'll be able to invoke the start-blinking again, and see the printouts.
 
-Use these settings for [CoolTerm](http://freeware.the-meiers.org]) (Cross-platform with GUI) or [Termite](https://www.compuphase.com/software_termite.htm) (Windows with GUI):
+Use these settings for [CoolTerm](http://freeware.the-meiers.org) (Cross-platform with GUI) or [Termite](https://www.compuphase.com/software_termite.htm) (Windows with GUI):
 ```
 Baud rate: 115200 bps. 
 Local echo: on, 
