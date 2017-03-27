@@ -1,0 +1,33 @@
+```forth
+( This is a simple Punyforth application that blinks a LED )
+
+\ This constant defines the GPIO pin that is attached to a LED
+13 constant: LED \ D7 leg on a nodemcu devboard
+
+\ Let's define a new word that will blink the LED 10 times
+
+: start-blinking ( -- )
+    println: 'Starting blinking LED'
+    LED 10 times-blink
+    println: 'Stopped blinking LED' ;
+
+\ execute the previously defined word
+start-blinking
+```
+
+```bash
+$ cd arch/esp8266/bin
+$ python modules.py --app blinker.forth core gpio
+$ flash com3
+```
+
+```bash
+Chosen modules ['core', 'gpio']. App: blinker.forth. Block format: False
+Analyzing dependencies..
+Modules with dependencies: ['core', 'gpio']
+uber.forth ready. Use flash <COMPORT> to install
+```
+
+```bash
+./flash.sh com3
+```
