@@ -28,7 +28,9 @@ $ python modules.py --app blinker.forth core gpio
 $ flash com3
 ```
 
-This will generate a file uber.forth that contains our blinker application with all of its dependencies (gpio, core).
+This will generate a file uber.forth that contains our blinker program with all of its dependencies (gpio, core).
+
+The above command should give you a similar output.
 
 ```bash
 Chosen modules ['core', 'gpio']. App: blinker.forth. Block format: False
