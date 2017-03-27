@@ -1,4 +1,4 @@
-Open a text editor and enter the following.
+Open a text editor and enter the following program.
 
 ```forth
 ( This is a simple Punyforth application that blinks a LED )
