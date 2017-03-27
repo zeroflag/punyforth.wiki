@@ -30,7 +30,7 @@ $ python modules.py --app blinker.forth core gpio
 $ flash com3
 ```
 
-This will generate a file uber.forth that contains our blinker program with all of its dependencies (gpio, core).
+This will generate a file uber.forth that contains our blinker program with all of its dependencies (gpio, core). This file is terminated with a zero character that will help Punyforth to detect the end of the code.
 
 The above command should give you a similar output.
 
