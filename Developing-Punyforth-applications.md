@@ -1,3 +1,5 @@
+Open a text editor and enter the following.
+
 ```forth
 ( This is a simple Punyforth application that blinks a LED )
 
@@ -13,6 +15,8 @@
 \ execute the previously defined word
 start-blinking
 ```
+
+Save this blinker.forth.
 
 ```bash
 $ cd arch/esp8266/bin
