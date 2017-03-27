@@ -57,8 +57,8 @@ You should see the led blinking 10 times. If you attach a serial terminal to the
 Use these settings for [CoolTerm](http://freeware.the-meiers.org) (Cross-platform with GUI) or [Termite](https://www.compuphase.com/software_termite.htm) (Windows with GUI):
 ```
 Baud rate: 115200 bps. 
-Local echo: on, 
-Line mode: enabled.
+Local echo: on
+Line mode: enabled
 ```
 
 Picocom (command line terminal) should work too with these settings:
