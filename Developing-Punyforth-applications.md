@@ -52,3 +52,10 @@ After the uber.forth is generated we can flash the esp8266.
 This will store the uber.forth into the flash memory of the esp. After you restarted the esp Punyforth will read code from the flash and run it. The code is compiled into the memory of the esp.
 
 You should see the led blinking 10 times. If you attach a serial terminal to the esp, you'll be able to invoke the start-blinking again, and see the printouts.
+
+Use these settings for [http://freeware.the-meiers.org](CoolTerm)
+```
+Baud rate: 115200 bps. 
+Local echo: on, 
+Line mode: enabled.
+```
