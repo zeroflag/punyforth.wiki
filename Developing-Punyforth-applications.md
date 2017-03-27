@@ -1,5 +1,7 @@
 ## A simple blinker application
 
+In this tutorial we're going to develop a simple Punyforth appication that will blink a led.
+
 Open a text editor and enter the following program.
 
 ```forth
