@@ -138,29 +138,29 @@ PORT wifi-ip netcon-udp-server constant: server-socket     \ this is the server 
     while
         command c@                                         \ check the received byte
         case
-            [ char: F ] literal of                         \ in case character F we move the tank forward at current-speed
+            char: F of                                     \ in case character F we move the tank forward at current-speed
                 forward direction current-speed @ speed
             endof
-            [ char: B ] literal of
+            char: B of
                 back direction current-speed @ speed
             endof
-            [ char: L ] literal of 
+            char: L of 
                 left direction current-speed @ speed
             endof
-            [ char: R ] literal of 
+            char: R of 
                 right direction current-speed @ speed
             endof
-            [ char: I ] literal of                          \ this will increase the speed by 1000
+            char: I of                          \ this will increase the speed by 1000
                current-speed @ 1000 + full min
                current-speed !
             endof
-            [ char: D ] literal of 
+            char: D of 
                 current-speed @ 1000 - 0 max
                 current-speed !
             endof       
-            [ char: S ] literal of brake endof
-            [ char: E ] literal of engine-start endof
-            [ char: H ] literal of engine-stop  endof            
+            char: S of brake endof
+            char: E of engine-start endof
+            char: H of engine-stop  endof            
         endcase
     repeat 
     deactivate ;
