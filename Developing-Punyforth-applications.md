@@ -1,3 +1,5 @@
+## A simple blinker application
+
 Open a text editor and enter the following program.
 
 ```forth
@@ -16,7 +18,9 @@ Open a text editor and enter the following program.
 start-blinking
 ```
 
-Save this blinker.forth.
+Save the file as blinker.forth.
+
+## Generating uber.forth
 
 ```bash
 $ cd arch/esp8266/bin
@@ -30,6 +34,8 @@ Analyzing dependencies..
 Modules with dependencies: ['core', 'gpio']
 uber.forth ready. Use flash <COMPORT> to install
 ```
+
+## Flashing uber.forth and Punyforth to the esp8266
 
 ```bash
 ./flash.sh com3
