@@ -5,7 +5,6 @@
 13 constant: LED \ D7 leg on a nodemcu devboard
 
 \ Let's define a new word that will blink the LED 10 times
-
 : start-blinking ( -- )
     println: 'Starting blinking LED'
     LED 10 times-blink
