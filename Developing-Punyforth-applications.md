@@ -53,15 +53,17 @@ This will store the uber.forth into the flash memory of the esp. After you resta
 
 You should see the led blinking 10 times. If you attach a serial terminal to the esp, you'll be able to invoke the start-blinking again, and see the printouts.
 
-Use these settings for [CoolTerm](http://freeware.the-meiers.org]):
+Use these settings for [CoolTerm](http://freeware.the-meiers.org]) (Cross-platform with GUI) or [https://www.compuphase.com/software_termite.htm](Termite) (Windows with GUI):
 ```
 Baud rate: 115200 bps. 
 Local echo: on, 
 Line mode: enabled.
 ```
 
-Picocom should work too with these settings:
+Picocom (command line terminal) should work too with these settings:
 
 ```bash
 picocom /dev/ttyUSB4 -b 115200 --omap crlf --echo --imap delbs
 ```
+
+Although I recommend using either Termite or CoolTerm because picocom sends characters over as you type them in so you cannot use backspace to correct typos.
