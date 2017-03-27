@@ -45,4 +45,6 @@ After the uber.forth is generated we can flash the esp8266.
 ./flash.sh com3
 ```
 
-This will store the uber.forth into the flash memory of the esp. After you restarted the esp Punyforth will read code from the flash and compile it.
+This will store the uber.forth into the flash memory of the esp. After you restarted the esp Punyforth will read code from the flash and run it. The code is compiled into the memory of the esp.
+
+You should see the led blinking 10 times. If you attach a serial terminal to the esp, you'll be able to invoke the start-blinking again.
