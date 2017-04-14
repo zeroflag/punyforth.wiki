@@ -95,3 +95,5 @@ cat hello.forth > /dev/ttyUSB4
 ```
 
 Now if you type hello in picocom, you should see the 'Hello World' message.
+
+If you restart or crash the esp and try to call the hello world again, you'll get an undefined word error.
