@@ -135,7 +135,7 @@ hello \ hello is no longer defined
 freemem . cr \ available dictionary space is same as before
 ```
 
-If you keep sending code during development put this 2 lines in the beginning of the file to avoid memory running out of memory.
+If you keep sending code during development put this 2 lines in the beginning of the file to avoid running out of memory.
 
 ```forth
 -checkpoint
