@@ -129,7 +129,7 @@ freemem . cr \ dictionary space is less than before
 \ Forget every definitions that were made after the marker
 -checkpoint  
 
-hello \ causes an undefined word error
+hello \ hello is no longer defined
 freemem . cr \ available dictionary space is same as before
 ```
 
