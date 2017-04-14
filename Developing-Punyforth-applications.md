@@ -128,7 +128,7 @@ marker: -checkpoint
 hello
 freemem . cr \ dictionary space is less than before
 
-\ Forget every definitions that were made after the marker
+\ Forget every definitions that were made after the marker (and including the marker)
 -checkpoint  
 
 hello \ hello is no longer defined
