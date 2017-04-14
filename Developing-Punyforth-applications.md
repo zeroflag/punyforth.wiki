@@ -77,4 +77,4 @@ If you just want to send some code without storing it in the flash memory of the
 cat file.forth > /dev/ttyUSB4
 ```
 
-This will send the content of file.forth to the given serial port. First run the above picocom command to have the port configured in the appropriate way.
+This will send the content of file.forth to the given serial port. But first run the above picocom command to have the port configured in the appropriate way.
