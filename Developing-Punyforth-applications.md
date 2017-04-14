@@ -68,3 +68,13 @@ picocom /dev/ttyUSB4 -b 115200 --omap crlf --echo --imap delbs
 ```
 
 Although I recommend using either Termite or CoolTerm because picocom sends characters over as you type them in so you cannot use backspace to correct typos.
+
+## Sending files
+
+If you just want to send some code without storing it in the flash memory of the esp, you can use the following command (or you can use your favorite serial terminal application with file upload support).
+
+```bash
+cat file.forth > /dev/ttyUSB4
+```
+
+This will send the content of file.forth to the given serial port. First run the above picocom command to have the port configured in the appropriate way.
