@@ -112,9 +112,9 @@ freemem . cr \ the available dictionary space is smaller than before
 : myword println: 'ver3' ;
 freemem . cr \ the available dictionary space is smaller than before
 ```
-If you don't want to run out of memory during development, you'll need to learn about the marker: word. This word creates a restorable checkpoint.
+If you don't want to run out of memory during development, you'll need to learn about the _marker:_ word. This word creates a restorable checkpoint.
 
-To be more precise, the marker: word creates a new word whose execution semantics are to remove itself and everything defined after it.
+To be more precise, the _marker:_ word creates a new word whose execution semantics are to remove itself and everything defined after it.
 
 ```forth
 \ print out available dictionary space
