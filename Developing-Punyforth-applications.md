@@ -116,11 +116,11 @@ To be more precise, the marker: word creates a new word whose execution semantic
 
 ```forth
 freemem . cr \ print out available dictionary space
-marker: -checkpoint
-: hello println: 'hello world' ;
+marker: -checkpoint \ create a marker whose name is -checkpoint
+: hello println: 'hello world' ; \ this definition will consume some of the dictionary space
 hello
-freemem . cr \ 14788
--checkpoint 
+freemem . cr \ dictionary space is less than before
+-checkpoint  \ execute the marker word that will forget every definitions that were made after the marker
 hello \ causes an undefined word error
 freemem . cr \ available dictionary space is same as before
 ```
