@@ -105,8 +105,10 @@ Because of the Forth [Hyper Static Global Environment](http://wiki.c2.com/?Hyper
 ```forth
 : myword println: 'ver1' ;
 freemem . cr \ prints out the available dictionary space
+
 : myword println: 'ver2' ;
 freemem . cr \ the available dictionary space is smaller than before
+
 : myword println: 'ver3' ;
 freemem . cr \ the available dictionary space is smaller than before
 ```
