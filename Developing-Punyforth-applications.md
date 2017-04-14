@@ -78,3 +78,20 @@ cat file.forth > /dev/ttyUSB4
 ```
 
 This will send the content of file.forth to the given serial port. But first run the above picocom command to have the port configured in the appropriate way.
+
+### For example
+
+Open picocom in a terminal window.
+
+```bash
+picocom /dev/ttyUSB4 -b 115200 --omap crlf --echo --imap delbs
+```
+
+Execute the following in a different terminal window.
+
+```bash
+echo ": hello ( -- ) println: 'Hello World' ;" > hello.forth
+cat hello.forth > /dev/ttyUSB4
+```
+
+Now if you type hello in picocom, you should see the 'Hello World' message.
