@@ -100,7 +100,7 @@ If you restart or crash the esp and try to call the hello world again, you'll ge
 
 ### Using markers to forget words
 
-Because of the Forth [Hyper Static Global Environment](http://wiki.c2.com/?HyperStaticGlobalEnvironment) a redefined word doesn't removes the definition of the pervious version of the word.
+Because of the Forth [Hyper Static Global Environment](http://wiki.c2.com/?HyperStaticGlobalEnvironment) a redefinition of a word won't remove the pervious version of the word.
 
 ```forth
 : myword println: 'ver1' ;
@@ -133,4 +133,9 @@ hello \ hello is no longer defined
 freemem . cr \ available dictionary space is same as before
 ```
 
+If you keep sending code during development put this 2 lines in the beginning of the file to avoid memory running out of memory.
 
+```forth
+-checkpint
+marker: -checkpoint
+```
