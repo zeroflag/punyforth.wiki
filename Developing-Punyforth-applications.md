@@ -115,12 +115,20 @@ If you don't want to run out of memory during development, you'll need to learn 
 To be more precise, the marker: word creates a new word whose execution semantics are to remove itself and everything defined after it.
 
 ```forth
-freemem . cr \ print out available dictionary space
-marker: -checkpoint \ create a marker whose name is -checkpoint
-: hello println: 'hello world' ; \ this definition will consume some of the dictionary space
+\ print out available dictionary space
+freemem . cr
+
+\ create a marker whose name is -checkpoint
+marker: -checkpoint
+
+\ this definition will consume some of the dictionary space
+: hello println: 'hello world' ; 
 hello
 freemem . cr \ dictionary space is less than before
--checkpoint  \ execute the marker word that will forget every definitions that were made after the marker
+
+\ execute the marker word that will forget every definitions that were made after the marker
+-checkpoint  
+
 hello \ causes an undefined word error
 freemem . cr \ available dictionary space is same as before
 ```
