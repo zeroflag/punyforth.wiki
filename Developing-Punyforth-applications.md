@@ -126,7 +126,7 @@ marker: -checkpoint
 hello
 freemem . cr \ dictionary space is less than before
 
-\ execute the marker word that will forget every definitions that were made after the marker
+\ Forget every definitions that were made after the marker
 -checkpoint  
 
 hello \ causes an undefined word error
