@@ -97,3 +97,32 @@ cat hello.forth > /dev/ttyUSB4
 Now if you type hello in picocom, you should see the 'Hello World' message.
 
 If you restart or crash the esp and try to call the hello world again, you'll get an undefined word error.
+
+### Using markers to forget words
+
+Because of the Forth [Hyper Static Global Environment](http://wiki.c2.com/?HyperStaticGlobalEnvironment) a redefined word doesn't removes the definition of the pervious version of the word.
+
+```forth
+: myword println: 'ver1' ;
+freemem . cr \ prints out the available dictionary space
+: myword println: 'ver2' ;
+freemem . cr \ the available dictionary space is smaller than before
+: myword println: 'ver3' ;
+freemem . cr \ the available dictionary space is smaller than before
+```
+If you don't want to run out of memory during development, you'll need to learn about the marker: word. This word creates a restorable checkpoint.
+
+To be more precise, the marker: word creates a new word whose execution semantics are to remove itself and everything defined after it.
+
+```forth
+freemem . cr \ print out available dictionary space
+marker: -checkpoint
+: hello println: 'hello world' ;
+hello
+freemem . cr \ 14788
+-checkpoint 
+hello \ causes an undefined word error
+freemem . cr \ available dictionary space is same as before
+```
+
+
