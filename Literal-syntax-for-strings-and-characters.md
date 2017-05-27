@@ -52,6 +52,8 @@ Now the code that recognizes a string can be hooked into the outer interperter. 
 This is a proof of concept implementation.
 
 ```forth
+: str, ( len -- ) >in @ swap - >in ! char: " c,-until ;
+
 : _ ( addr len -- ? )
     \ recognize char
     2dup 2 = swap c@ char: $ = and if drop ['], 1+ c@ , exit then
