@@ -78,7 +78,8 @@ This is a proof of concept implementation. Readibiliy is not the number one conc
 This allows us to define strings naturally like this:
 
 ```forth
-: demo "Hello World!" type ;
+"Hello World!" constant: message
+message type
 ```
 
 Or characters like this:
