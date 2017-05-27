@@ -44,7 +44,7 @@ I was not satisfied with either of these solutions so I decided to add real stri
 
 1. Find the next token
 2. If it's in the dictionary compile or execute
-3. Try to convert it to a number
+3. Otherwise try to convert it to a number
 4. If it's not a number call hook1 when we're interpreting or hook2 if we're compiling
 
 Now the code that recognizes a string can be hooked into the outer interperter. In fact, the number conversion can be extracted out and implemented as a hook.
