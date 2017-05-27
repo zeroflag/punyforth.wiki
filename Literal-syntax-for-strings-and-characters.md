@@ -47,7 +47,7 @@ I was not satisfied with either of these solutions so I decided to add real stri
 3. Otherwise try to convert it to a number
 4. If it's not a number call hook1 when we're interpreting or hook2 if we're compiling
 
-Now the code that recognizes a string can be hooked into the outer interperter. In fact, the number conversion can be extracted out and implemented as a hook.
+Now the code that recognizes a string can be hooked into the outer interperter. In fact, the number conversion can be extracted out and implemented as a hook too.
 
 This is a proof of concept implementation. Readibiliy is not the number one concern in the core, if you want to see nice Forth code look a nice user library not an internal Forth code.
 
