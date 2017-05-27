@@ -33,7 +33,7 @@ Here is how you can use it to define a Hello World! string. Note that the leadin
 In punyforth I chose to use a different parsing word for this because I didn't like the leading space at the beginning of each string.
 
 ```forth
-: str: <find the first non white space character, treat as the separator, parse the string until the end separator>
+: str: <find the first non white space character, treat it as separator, parse the string until the end separator>
 
 str: "Hello World!"
 ```
