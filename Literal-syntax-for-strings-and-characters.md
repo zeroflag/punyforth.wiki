@@ -3,7 +3,7 @@ Most Forth implementations don't have string or character literals. The reason f
 Here is how a typical Forth outer interpeter looks like.
 
 ```forth
-\ fig-Forth outer interpeter
+\ fig-Forth's outer interpeter
 : interpret ( -- )
   begin -find 
     if state @ <
