@@ -40,7 +40,7 @@ str: "Hello World!"
 
 There is no leading space, but unfortunately you have to use this relatively long parsing word before each strings.
 
-I was not satisfied with either of these solutions so I decided to add real string literals. I extended the outer interpreter with 2 hooks and now works like this.
+I was not satisfied with either of these solutions so I decided to add real string literals. I extended the outer interpreter with 2 hooks and now it works like this.
 
 1. Find the next token
 2. If it's in the dictionary compile or execute
