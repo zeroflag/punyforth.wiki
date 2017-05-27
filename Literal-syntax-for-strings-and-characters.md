@@ -42,10 +42,10 @@ There is no leading space, but unfortunately you have to use this relatively lon
 
 I was not satisfied with either of these solutions so I decided to add string real literals. I extended the outer interpreter with 2 hooks and now works like this.
 
-# Find the next token
-# If it's in the dictionary compile or execute
-# Try to convert it to a number
-# If it's not a number call hook1 when we're interpreting or hook2 if we're compiling
+1. Find the next token
+2. If it's in the dictionary compile or execute
+3. Try to convert it to a number
+4. If it's not a number call hook1 when we're interpreting or hook2 if we're compiling
 
 Now the code that recognizes a string can be hooked into the outer interperter. In fact, the number conversion can be extracted out and implemented as a hook.
 
