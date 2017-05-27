@@ -75,6 +75,12 @@ This is a proof of concept implementation.
 
 This allows us to define strings naturally like this:
 
-```
+```forth
 : demo "Hello World!" type ;
+```
+
+Or characters like this:
+
+```forth
+$A emit \ prints out a A character
 ```
