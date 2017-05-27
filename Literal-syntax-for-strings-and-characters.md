@@ -87,4 +87,4 @@ Or characters like this:
 $A emit \ prints out a A character
 ```
 
-Using the 2 hooks prevents the outer interpreter to be more complicated. In fact, it can be simpler than before if we extract out the number convarsion and implement it as a hook.
+Using the 2 hooks prevents the outer interpreter to be more complicated. In fact, it can be simpler than before if we extract out the number convarsion and implement it as a hook. 
