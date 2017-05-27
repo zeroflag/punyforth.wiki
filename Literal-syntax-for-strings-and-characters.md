@@ -16,7 +16,7 @@ Here is how a typical Forth outer interpeter looks like.
   again ;
 ```
 
-Most Forth systesm choose to use parsing words to add support for strings or characters, instead of extending the outer interpreter with new cases and making it complicated. Who would be so cruel to make this nice code ugly and complex?
+Most Forth systesm choose to use parsing words to add support for strings or characters, instead of extending the outer interpreter with new cases and making it complicated (who would be so cruel to make this nice code ugly and complex?)
 
 Nothing prevents you to define a new word and name it ".
 
