@@ -1,3 +1,5 @@
+**This tutorial is only applicable to Punyforth version <=0.5. **
+
 ## A simple blinker application
 
 In this tutorial we're going to develop a simple Punyforth appication that will blink a led.
