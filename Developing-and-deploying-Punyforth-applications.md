@@ -42,7 +42,7 @@ If you run the following command you'll see the available modules. In the blink 
 $ python flash.py --help
 ```
 
-Modules can be loaded with the _load_ word.
+Modules can be loaded with the _load_ word. This resembles the import statement from other programming languages.
 
 For example:
 
