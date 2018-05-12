@@ -30,13 +30,19 @@ $ cd arch/esp8266/bin
 $ python flash.py /dev/ttyUSB4 --main blinker.forth
 ```
 
-This command will flash the binaries and the source code of Punyforth modules.
+This command will flash the binaries and the source code of Punyforth modules. 
 
+After you reset the esp, you should see the led blinking 10 times. If you attach a serial terminal to the esp, you'll be able to invoke the start-blinking again, and see the printouts.
 
+## Loading modules
 
+If you run the following command you'll see the available modules. In the blink example we've already used one of them (GPIO).
 
+``bash
+$ python flash.py --help
+```
 
-These modules can be loaded by using the _load_ word.
+Modules can be loaded with the _load_ word.
 
 For example:
 
@@ -53,14 +59,15 @@ For example:
 16r3FFE8D18:  <exit>  
 ```
 
-This will load the decompiler. You can execute this interactively in the REPL or put it somewhere inside your program (typically at the beginning of the file). This will load the source code of the module from the flash and compile it into the memory of the esp. Due to the limited amount of available memory, it is advised to check how much free space is available after loading a module.
+This will load the decompiler. You can execute this interactively in the REPL or put it somewhere inside your program (typically at the beginning of the file). It will load the source code of the module from the flash and compile it into the memory of the esp. Due to the limited amount of available memory, it is advised to check how much free space is left after loading a module.
+
+You can do this by using the _freemem ( -- n )_ word. This gives back the available Forth dictionary space (or heap memory) in bytes.
+
 
 ```forth
 (stack) freemem
 (stack 13088) 
 ```
-
-The word freemem ( -- n ) gives back the available Forth dictionary space (or heap memory) in bytes.
 
 
 ## Terminal settings
