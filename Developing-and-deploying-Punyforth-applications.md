@@ -38,7 +38,7 @@ After you reset the esp, you should see the led blinking 10 times. If you attach
 
 If you run the following command you'll see the available modules. In the blink example we've already used one of them (GPIO).
 
-``bash
+```bash
 $ python flash.py --help
 ```
 
@@ -62,7 +62,6 @@ For example:
 This will load the decompiler. You can execute this interactively in the REPL or put it somewhere inside your program (typically at the beginning of the file). It will load the source code of the module from the flash and compile it into the memory of the esp. Due to the limited amount of available memory, it is advised to check how much free space is left after loading a module.
 
 You can do this by using the _freemem ( -- n )_ word. This gives back the available Forth dictionary space (or heap memory) in bytes.
-
 
 ```forth
 (stack) freemem
@@ -107,7 +106,20 @@ This command will reformat the source code and arranged as 32 lines, each with 1
 19 
 ```
 
-As you can see, or blinker program is indeed stored in the 82th sector. But a few lines are automatically prepended to it. The first line loads the core module from the 83th sector (this address is not fixed, it depends how large your program is). The second line loads some code from the 81th sector which describes the where each module are located on the flash. These addresses are not fixed, they depend on the size of each module.
+As you can see, or blinker program is indeed stored in the 82th sector. 
+
+You can edit the current screen by using the _r:_ parsing word.
+
+```forth
+(stack) 4 r: println: 'Adding this new line at row 4th'
+(stack) flush
+```
+
+This will overwrite the given row of the current screen with the given string. Try listing the code again and you should see the updated version. If you restart the esp you'll see the extra line printed out.
+
+If you looked the screen carefully you might noticed the two extra lines which were automatically prepended to your code. The first line loads the core module from the 83th sector (this address is not fixed, it depends how large your program is). This module defines Punyforth core words, including control structures like if, do loops, while loops, etc.
+
+The second line loads some code from the 81th sector. Let's find out what this is about.
 
 ```forth
 (stack) 81 list
@@ -133,6 +145,11 @@ As you can see, or blinker program is indeed stored in the 82th sector. But a fe
 19 /end                                                                                                                           
 20   
 ```
+
+As you can see this code describes where each module are located on the flash. These addresses are not fixed, they depend on the size of each module.
+
+You can load any of these with the _load_ word as we did before, just be aware of the limited amount of memory and load anything twice as it'll eventually eat up the dictionary space.
+
 
 ## Terminal settings
 
