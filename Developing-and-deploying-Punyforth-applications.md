@@ -84,6 +84,8 @@ $ python flash.py /dev/cu.wchusbserial1420 --main blinker.forth --block-format y
 
 This command will reformat the source code and arranged as 32 lines, each with 128 columns (by padding it with spaces). This makes easier to list and edit the stored code on the esp (in the cost of some extra loading time).
 
+We can see the content of the 82th sector by using the _list ( n -- )_ word. But first we need to load the FLASH module.
+
 ```forth                                     
 (stack) FLASH load
 ..
