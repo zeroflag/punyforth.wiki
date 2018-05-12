@@ -154,7 +154,7 @@ The second line loads some code from the 81th sector. Let's find out what this i
 
 This code describes where each module is located on the flash. These addresses are not fixed, they depend on the size of each module.
 
-You can load any of these with the _load_ word as we did before, just be aware of the limited amount of memory and load anything twice as it'll eventually eat up the dictionary space.
+You can load any of these with the _load_ word as we did before, just be aware of the limited amount of memory and don't load anything twice as it'll eventually eat up the dictionary space.
 
 ### Few notes
 
