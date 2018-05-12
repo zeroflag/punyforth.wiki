@@ -123,7 +123,7 @@ You can edit the current screen by using the _r:_ parsing word.
 
 This will overwrite the given row of the current screen with the given string. Try listing the code again and you should see the updated version. If you restart the esp you'll see the extra line printed out.
 
-If you looked the output of list carefully you might noticed the two extra lines which were automatically prepended to your code. The first line loads the core module from the 83th sector (this address is not fixed, it depends how large your program is). This module defines Punyforth core words, including control structures like if, do loops, while loops, etc.
+If you looked the output of _list_ carefully you might noticed the two extra lines which were automatically prepended to your code. The first line loads the core module from the 83th sector (this address is not fixed, it depends how large your program is). This module defines Punyforth core words, including control structures like if, do loops, while loops, etc.
 
 The second line loads some code from the 81th sector. Let's find out what this is about.
 
