@@ -68,6 +68,8 @@ You can do this by using the _freemem ( -- n )_ word. This gives back the availa
 (stack 13088) 
 ```
 
+If you run out of free space your esp will likely crash.
+
 ## How does everything work
 
 _Read this only if you're interested in some of the internal implementation details._
