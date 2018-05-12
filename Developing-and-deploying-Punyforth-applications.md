@@ -50,13 +50,15 @@ For example:
 (stack) DECOMP load
 ...
 (stack) decompile: abs
-16r3FFE8D00:  <entercol>
-16r3FFE8D04:  compile-time                                                
-16r3FFE8D08:  [']                                                         
-16r3FFE8D0C:  branch0                                                     
-16r3FFE8D10:  ,                                                           
-16r3FFE8D14:  prepare-forward-ref                                         
-16r3FFE8D18:  <exit>  
+16r3FFE96F4:  <entercol>
+16r3FFE96F8:  dup                                                
+16r3FFE96FC:  0<                                                 
+16r3FFE9700:  branch0    ->                                      
+16r3FFE9704:  12           |                                     
+16r3FFE9708:  invert       |                                     
+16r3FFE970C:  1+           |                                     
+16r3FFE9710:  <exit>     <-                                      
+(stack) 
 ```
 
 This will load the decompiler. You can execute this interactively in the REPL or put it somewhere inside your program (typically at the beginning of the file). It will load the source code of the module from the flash and compile it into the memory of the esp. Due to the limited amount of available memory, it is advised to check how much free space is left after loading a module.
