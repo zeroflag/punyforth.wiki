@@ -161,7 +161,7 @@ You can load any of these with the _load_ word as we did before, just be aware o
 ### Few notes
 
 1. The list command only works well if you flashed the esp using _--block-format yes_ parameter.
-2. If you're not intended to use the screen editor don't use the block-format parameter as it'll add some extra startup time
+2. If you're not intended to use the screen editor don't use the block-format parameter as it adds some extra startup time
 3. When you load something from the flash the _/end_ word tells Punyforth to stop loading because it reached the end of the given module
 
 ## Terminal settings
