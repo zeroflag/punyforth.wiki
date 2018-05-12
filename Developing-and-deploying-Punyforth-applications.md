@@ -70,7 +70,9 @@ You can do this by using the _freemem ( -- n )_ word. This gives back the availa
 
 ## How does everything work
 
-You code (blinker.forth) is stored in the 82th sector of the flash memory (0x52000 address). 
+_Read this only if you're interested in some of the internal implementation details._
+
+Your code (blinker.forth) is stored in the 82th sector of the flash memory (0x52000 address). 
 
 Let's flash our blinker.forth again, but this time with an additional _--block-format yes_ parameter.
 
@@ -150,6 +152,10 @@ As you can see this code describes where each module are located on the flash. T
 
 You can load any of these with the _load_ word as we did before, just be aware of the limited amount of memory and load anything twice as it'll eventually eat up the dictionary space.
 
+### Few notes
+
+1. The list command only works well if you flashed the esp using _--block-format yes_ parameter. 
+1. When you load something from the flash the _/end_ word tells Punyforth to stop loading because it reached the end of the given module
 
 ## Terminal settings
 
