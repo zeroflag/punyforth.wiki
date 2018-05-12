@@ -119,7 +119,7 @@ As you can see, or blinker program is indeed stored in the 82th sector.
 You can edit the current screen by using the _r:_ parsing word.
 
 ```forth
-(stack) 4 r: println: 'Adding this new line at row 4th'
+(stack) 4 r: println: 'Adding this new line to row 4th'
 (stack) flush
 ```
 
