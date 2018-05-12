@@ -69,6 +69,70 @@ You can do this by using the _freemem ( -- n )_ word. This gives back the availa
 (stack 13088) 
 ```
 
+## How does everything work
+
+You code (blinker.forth) is stored in the 82th sector of the flash memory (0x52000 address). 
+
+Let's flash our blinker.forth again, but this time with an additional _--block-format yes_ parameter.
+
+```bash
+$ python flash.py /dev/cu.wchusbserial1420 --main blinker.forth --block-format yes
+```
+
+This command will reformat the source code and arranged as 32 lines, each with 128 columns (by padding it with spaces). This makes easier to list and edit the stored code on the esp (in the cost of some extra loading time).
+
+```forth                                     
+(stack) FLASH load
+..
+(stack) 82 list
+ 0 83       load                                                                                                                  
+ 1 81 load                                                                                                                        
+ 2 ( This is a simple Punyforth application that blinks a LED )                                                                   
+ 3 GPIO load \ load GPIO module first otherwise we won't be able to use GPIO related words                                        
+ 4                                                                                                                                
+ 5 \ This constant defines the GPIO pin that is attached to a LED                                                                 
+ 6 13 constant: LED \ D7 leg on a nodemcu devboard                                                                                
+ 7                                                                                                                                
+ 8 \ Let's define a new word that will blink the LED 10 times                                                                     
+ 9 : start-blinking ( -- )                                                                                                        
+10     println: 'Starting blinking LED'                                                                                           
+11     LED 10 times-blink                                                                                                         
+12     println: 'Stopped blinking LED' ;                                                                                          
+13                                                                                                                                
+14 \ execute the previously defined word                                                                                          
+15 start-blinking                                                                                                                 
+16                                                                                                                                
+17 stack-show                                                                                                                     
+18 /end                                                                                                                           
+19 
+```
+
+As you can see, or blinker program is indeed stored in the 82th sector. But a few lines are automatically prepended to it. The first line loads the core module from the 83th sector (this address is not fixed, it depends how large your program is). The second line loads some code from the 81th sector which describes the where each module are located on the flash. These addresses are not fixed, they depend on the size of each module.
+
+```forth
+(stack) 81 list
+ 0 95 constant: DHT22                                                                                                             
+ 1 98 constant: FLASH                                                                                                             
+ 2 100 constant: FONT57                                                                                                           
+ 3 102 constant: GPIO                                                                                                             
+ 4 104 constant: MAILBOX                                                                                                          
+ 5 105 constant: NETCON                                                                                                           
+ 6 109 constant: NTP                                                                                                              
+ 7 111 constant: PING                                                                                                             
+ 8 113 constant: SONOFF                                                                                                           
+ 9 115 constant: SSD1306I2C                                                                                                       
+10 121 constant: SSD1306SPI                                                                                                       
+11 129 constant: TASKS                                                                                                            
+12 133 constant: TCPREPL                                                                                                          
+13 136 constant: TURNKEY                                                                                                          
+14 137 constant: WIFI                                                                                                             
+15 139 constant: EVENT                                                                                                            
+16 140 constant: RINGBUF                                                                                                          
+17 143 constant: DECOMP                                                                                                           
+18 146 constant: PUNIT                                                                                                            
+19 /end                                                                                                                           
+20   
+```
 
 ## Terminal settings
 
