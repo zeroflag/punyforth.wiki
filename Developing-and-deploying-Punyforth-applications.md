@@ -114,7 +114,7 @@ We can see the content of the 82th sector by using the _list ( n -- )_ word. But
 19 
 ```
 
-As you can see, or blinker program is indeed stored in the 82th sector. 
+As you can see, our blinker program is indeed stored in the 82th sector. 
 
 You can edit the current screen by using the _r:_ parsing word.
 
